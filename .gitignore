@@ -9,3 +9,6 @@
 .vscode/
 .DS_Store
 __pycache__/
+
+# Sample CSV files: they contain an account ID
+sample-data/
