@@ -11,7 +11,7 @@ Each step is built, tested and committed before the next one starts.
 | 5 | Domain age (RDAP) | Done |
 | 6 | Database and security rules | Done |
 | 7 | Login and signup | Done |
-| 8 | Saved checks | Not started |
+| 8 | Saved checks | Done |
 | 9 | Scam reports | Not started |
 | 10 | About and Contact | Not started |
 | 11 | Final checks | Not started |
@@ -117,3 +117,13 @@ Each step is built, tested and committed before the next one starts.
 - Only the publishable key is in the code.
 
 **Setting:** "Confirm email" is off in Supabase.
+
+## Step 8: Saved checks
+
+**Added:** a Save button on the Check page, and `dashboard.html` with `js/dashboard.js`.
+
+**How it works**
+- Nothing is saved until the user presses Save.
+- The Dashboard greets the user by name and lists their checks, with a Delete button.
+- Visitors who open the Dashboard are sent to the Login page.
+- A visitor who logs in to save a check gets their message back on the Check page.

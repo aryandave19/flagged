@@ -11,6 +11,9 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/helpers.js" defer></script>
   <script src="js/scam-data.js" defer></script>
   <script src="js/links.js" defer></script>
   <script src="js/rdap.js" defer></script>
@@ -59,6 +62,13 @@
     </form>
 
     <section class="result" id="result" tabindex="-1" aria-live="polite" hidden></section>
+
+    <section class="save-check" id="save-panel" hidden>
+      <button id="save-button" type="button" hidden data-i18n="save_button">Save this check</button>
+      <p class="hint" id="save-note" hidden data-i18n="save_note">Saving stores the full message in your account. Only you can see it on this site. Remove personal details first.</p>
+      <a class="button" id="save-login" href="login.html" hidden data-i18n="save_login">Log in to save this check</a>
+      <p id="save-message" role="status" hidden></p>
+    </section>
   </main>
 
   <footer class="site-footer">

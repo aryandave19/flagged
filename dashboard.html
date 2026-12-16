@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gyuyybrbqtprtmtetagl.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Your dashboard | Flagged</title>
   <meta name="description" content="Your saved checks and reports.">
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
@@ -11,6 +11,10 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
@@ -45,7 +49,34 @@
   <main class="container" id="main">
     <h1 data-i18n="dashboard_title">Your dashboard</h1>
     <p class="lead" data-i18n="dashboard_lead">Your saved checks and reports.</p>
-    <p data-i18n="not_ready">This page is not ready yet.</p>
+    <p class="error" id="dashboard-error" role="alert" hidden></p>
+
+    <div id="dashboard" hidden>
+      <p class="welcome" id="welcome"></p>
+      <button id="logout-button" type="button" data-i18n="logout_button">Log out</button>
+
+      <section class="block">
+        <h2 data-i18n="my_checks_title">Saved checks</h2>
+        <p id="no-checks" hidden data-i18n="no_checks">You have no saved checks yet.</p>
+        <ul class="check-list" id="check-list"></ul>
+      </section>
+
+      <section class="block">
+        <h2 data-i18n="my_reports_title">Your reports</h2>
+        <p id="no-reports" hidden data-i18n="no_reports">You have not reported a website yet.</p>
+        <table id="my-reports-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="col_domain">Website</th>
+              <th scope="col" data-i18n="col_type">Scam type</th>
+              <th scope="col" data-i18n="col_status">Status</th>
+              <th scope="col" data-i18n="col_date">Date</th>
+            </tr>
+          </thead>
+          <tbody id="my-reports"></tbody>
+        </table>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

@@ -26,15 +26,12 @@ async function runCheck(message) {
     ages[domain] = await getDomainAge(domain);
   }));
 
-  return { message: message, ages: ages, ...scoreMessage(message, links, ages) };
-}
-
-// Makes an element with plain text inside. textContent never runs HTML.
-function makeElement(tag, text, className) {
-  const element = document.createElement(tag);
-  element.textContent = text;
-  if (className) element.className = className;
-  return element;
+  const outcome = scoreMessage(message, links, ages);
+  // Remember the suspicious domain if there is one, or else the first link.
+  const badReason = outcome.reasons.find((reason) => reason.domain);
+  const firstDomain = links.length > 0 ? links[0].domain : null;
+  const domain = badReason ? badReason.domain : firstDomain;
+  return { message: message, domain: domain, ages: ages, ...outcome };
 }
 
 function describeAge(days) {
@@ -94,9 +91,53 @@ form.addEventListener("submit", async function (event) {
   checkButton.disabled = false;
   checkButton.textContent = t("check_button");
   showResult();
+  showSavePanel();
   resultPanel.focus();
 });
 
 document.addEventListener("language-changed", function () {
   if (lastCheck) showResult();
 });
+
+// ---------- Saving ----------
+
+const saveButton = document.getElementById("save-button");
+const saveNote = document.getElementById("save-note");
+const saveLogin = document.getElementById("save-login");
+const saveMessage = document.getElementById("save-message");
+
+async function showSavePanel() {
+  const user = await getUser();
+  saveButton.hidden = !user;
+  saveNote.hidden = !user;
+  saveLogin.hidden = Boolean(user);
+  saveMessage.hidden = true;
+  document.getElementById("save-panel").hidden = false;
+}
+
+// Nothing is saved until the user presses this button.
+saveButton.addEventListener("click", async function () {
+  saveButton.disabled = true;
+  const { error } = await db.from("checks").insert({
+    message: lastCheck.message,
+    domain: lastCheck.domain,
+    score: lastCheck.score,
+    result: lastCheck.result,
+    reasons: lastCheck.reasons
+  });
+  saveButton.disabled = false;
+  saveButton.hidden = !error;
+  saveNote.hidden = !error;
+  showMessage(saveMessage, error ? "error_general" : "save_done");
+});
+
+// Keep the message in this tab while the user logs in, then put it back.
+saveLogin.addEventListener("click", function () {
+  sessionStorage.setItem("draft", lastCheck.message);
+});
+
+const draft = sessionStorage.getItem("draft");
+if (draft) {
+  messageBox.value = draft;
+  sessionStorage.removeItem("draft");
+}
