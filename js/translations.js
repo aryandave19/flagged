@@ -44,6 +44,25 @@ const translations = {
     lost_call: "Call 1930",
     lost_report: "Report it at cybercrime.gov.in",
 
+    // Check page
+    message_label: "Message or link",
+    message_hint: "Remove names, phone numbers and account numbers first. If there is a link, only its domain name is sent to a public domain record service. The link is never opened.",
+    message_error: "Paste a message or link first.",
+    check_button: "Check it",
+    checking: "Checking…",
+    result_high: "High risk",
+    result_careful: "Be careful",
+    result_none: "No warning signs found",
+    score_label: "Score: {score} out of 100",
+    advice_high: "Do not click, reply or pay. If it claims to be from a bank or company, call the number on your card or its official website.",
+    advice_careful: "Do not act yet. Contact the sender using a number or website you already trust.",
+    advice_none: "This does not prove the message is genuine. A new kind of scam may not match our rules, so check with the sender before you pay or share anything.",
+    reasons_title: "Why it got this score",
+    age_title: "Age of the website",
+    age_unknown: "age unknown",
+    age_days: "registered {days} days ago",
+    age_years: "registered more than {years} years ago",
+
     // Other pages
     check_title: "Check a message",
     check_lead: "Paste a message or link to see its scam warning signs.",
@@ -100,6 +119,25 @@ const translations = {
     lost_text: "तुरंत कदम उठाएँ। राष्ट्रीय साइबर क्राइम हेल्पलाइन पर कॉल करें और अपने बैंक को बताएँ।",
     lost_call: "1930 पर कॉल करें",
     lost_report: "cybercrime.gov.in पर शिकायत करें",
+
+    // Check page
+    message_label: "मैसेज या लिंक",
+    message_hint: "पहले नाम, फ़ोन नंबर और खाता नंबर हटा दें। अगर कोई लिंक है, तो सिर्फ़ उसका डोमेन नाम एक सार्वजनिक डोमेन रिकॉर्ड सेवा को भेजा जाता है। लिंक कभी खोला नहीं जाता।",
+    message_error: "पहले कोई मैसेज या लिंक पेस्ट करें।",
+    check_button: "जाँच करें",
+    checking: "जाँच हो रही है…",
+    result_high: "ज़्यादा खतरा",
+    result_careful: "सावधान रहें",
+    result_none: "खतरे का कोई संकेत नहीं मिला",
+    score_label: "स्कोर: 100 में से {score}",
+    advice_high: "क्लिक न करें, जवाब न दें और पैसे न भेजें। अगर मैसेज किसी बैंक या कंपनी के नाम से है, तो अपने कार्ड या उनकी आधिकारिक वेबसाइट पर दिए नंबर पर कॉल करें।",
+    advice_careful: "अभी कुछ न करें। भेजने वाले से ऐसे नंबर या वेबसाइट से संपर्क करें जिस पर आपको पहले से भरोसा है।",
+    advice_none: "इससे यह साबित नहीं होता कि मैसेज असली है। नए तरह का स्कैम हमारे नियमों से छूट सकता है, इसलिए पैसे या जानकारी देने से पहले भेजने वाले से पुष्टि करें।",
+    reasons_title: "यह स्कोर क्यों मिला",
+    age_title: "वेबसाइट कितनी पुरानी है",
+    age_unknown: "उम्र पता नहीं",
+    age_days: "{days} दिन पहले रजिस्टर हुई",
+    age_years: "{years} साल से ज़्यादा पहले रजिस्टर हुई",
 
     // Other pages
     check_title: "मैसेज की जाँच करें",

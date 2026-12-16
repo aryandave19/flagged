@@ -31,6 +31,9 @@ function applyLanguage() {
   const button = document.getElementById("language-button");
   button.textContent = language === "en" ? "हिन्दी" : "English";
   button.lang = language === "en" ? "hi" : "en";
+
+  // Pages with text made by JavaScript listen for this and redraw it.
+  document.dispatchEvent(new Event("language-changed"));
 }
 
 document.getElementById("language-button").addEventListener("click", function () {

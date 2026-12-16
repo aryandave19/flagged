@@ -7,7 +7,7 @@ Each step is built, tested and committed before the next one starts.
 | 1 | Layout, navbar, dark mode, font size | Done |
 | 2 | English and Hindi | Done |
 | 3 | Scoring rules | Done |
-| 4 | Check page | Not started |
+| 4 | Check page | Done |
 | 5 | Domain age (RDAP) | Done |
 | 6 | Database and security rules | Not started |
 | 7 | Login and signup | Not started |
@@ -81,3 +81,15 @@ Each step is built, tested and committed before the next one starts.
 - Only the domain name is sent. The link itself is never opened.
 - If the lookup fails or takes over 5 seconds, the age is "unknown", adds 0 points, and the score still appears.
 - At most 3 domains are looked up for one message. Shortened links are skipped.
+
+## Step 4: Check page
+
+**Added:** `check.html` and `js/check.js`. The page joins steps 3 and 5: paste a message, see the score, the reasons and the age of each website.
+
+**How it works:** results are built with `textContent`, so pasted HTML is shown as plain text and never runs.
+
+**How to test**
+1. Paste `Your SBI account will be blocked today. Enter your OTP at https://sbi-kyc.xyz/login`. It should say "High risk".
+2. Paste `https://irctc.co.in`. It should show the age of the website.
+3. Press the button with an empty box. It should ask for a message.
+4. Switch language with a result on screen. The result should change too.

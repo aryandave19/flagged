@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Check a message | Flagged</title>
   <meta name="description" content="Paste a message or link to see its scam warning signs.">
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
@@ -11,6 +11,11 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/scam-data.js" defer></script>
+  <script src="js/links.js" defer></script>
+  <script src="js/rdap.js" defer></script>
+  <script src="js/score.js" defer></script>
+  <script src="js/check.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
@@ -45,7 +50,15 @@
   <main class="container" id="main">
     <h1 data-i18n="check_title">Check a message</h1>
     <p class="lead" data-i18n="check_lead">Paste a message or link to see its scam warning signs.</p>
-    <p data-i18n="not_ready">This page is not ready yet.</p>
+    <form id="check-form" novalidate>
+      <label for="message" data-i18n="message_label">Message or link</label>
+      <textarea id="message" rows="7" maxlength="5000" aria-describedby="message-hint message-error"></textarea>
+      <p class="hint" id="message-hint" data-i18n="message_hint">Remove names, phone numbers and account numbers first. If there is a link, only its domain name is sent to a public domain record service. The link is never opened.</p>
+      <p class="error" id="message-error" data-i18n="message_error" role="alert" hidden>Paste a message or link first.</p>
+      <button class="button-main" id="check-button" type="submit" data-i18n="check_button">Check it</button>
+    </form>
+
+    <section class="result" id="result" tabindex="-1" aria-live="polite" hidden></section>
   </main>
 
   <footer class="site-footer">
