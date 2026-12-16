@@ -12,7 +12,7 @@ Each step is built, tested and committed before the next one starts.
 | 6 | Database and security rules | Done |
 | 7 | Login and signup | Done |
 | 8 | Saved checks | Done |
-| 9 | Scam reports | Not started |
+| 9 | Scam reports | Done |
 | 10 | About and Contact | Not started |
 | 11 | Final checks | Not started |
 
@@ -127,3 +127,14 @@ Each step is built, tested and committed before the next one starts.
 - The Dashboard greets the user by name and lists their checks, with a Delete button.
 - Visitors who open the Dashboard are sent to the Login page.
 - A visitor who logs in to save a check gets their message back on the Check page.
+
+## Step 9: Scam reports
+
+**Added:** `reported.html` and `js/reported.js`.
+
+**How it works**
+- Logged-in users send a link and a scam type. Only the domain is saved.
+- Websites on our official list cannot be reported, and one user cannot report the same website twice.
+- The Dashboard shows the status of each report.
+
+**How to approve a report:** in Supabase, open Table Editor, then `reports`, and change `status` from `pending` to `approved` or `rejected`.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gyuyybrbqtprtmtetagl.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Reported scams | Flagged</title>
   <meta name="description" content="Scam websites reported by people who use Flagged.">
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
@@ -11,6 +11,13 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/scam-data.js" defer></script>
+  <script src="js/links.js" defer></script>
+  <script src="js/score.js" defer></script>
+  <script src="js/reported.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
@@ -45,7 +52,46 @@
   <main class="container" id="main">
     <h1 data-i18n="reported_title">Reported scams</h1>
     <p class="lead" data-i18n="reported_lead">Scam websites reported by people who use Flagged.</p>
-    <p data-i18n="not_ready">This page is not ready yet.</p>
+    <section>
+      <h2 data-i18n="list_title">Reported websites</h2>
+      <p class="hint" data-i18n="list_note">These are reports from users. We review each one before it appears here.</p>
+      <p id="list-message" role="status" data-i18n="loading">Loading…</p>
+      <table id="public-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="col_domain">Website</th>
+            <th scope="col" data-i18n="col_type">Scam type</th>
+            <th scope="col" data-i18n="col_date">Date</th>
+          </tr>
+        </thead>
+        <tbody id="public-reports"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 data-i18n="report_title">Report a scam website</h2>
+      <a class="button" id="report-login" href="login.html" hidden data-i18n="report_login">Log in to report a website</a>
+      <form id="report-form" novalidate hidden>
+        <label for="report-link" data-i18n="report_link_label">Link or website name</label>
+        <input id="report-link" type="text" maxlength="2000" aria-describedby="report-link-hint report-link-error">
+        <p class="hint" id="report-link-hint" data-i18n="report_link_hint">We save only the website name, not the full link.</p>
+        <p class="error" id="report-link-error" hidden data-i18n="error_link">Enter one link or website name, such as example.com.</p>
+        <label for="report-type" data-i18n="col_type">Scam type</label>
+        <select id="report-type" aria-describedby="report-type-error">
+          <option value="" data-i18n="choose_type">Choose a type</option>
+          <option value="bank" data-i18n="type_bank">Fake bank or KYC</option>
+          <option value="job" data-i18n="type_job">Fake job</option>
+          <option value="shopping" data-i18n="type_shopping">Fake shop or delivery</option>
+          <option value="prize" data-i18n="type_prize">Fake prize or lottery</option>
+          <option value="loan" data-i18n="type_loan">Fake loan</option>
+          <option value="investment" data-i18n="type_investment">Fake investment</option>
+          <option value="other" data-i18n="type_other">Other</option>
+        </select>
+        <p class="error" id="report-type-error" hidden data-i18n="error_type">Choose a scam type.</p>
+        <p class="form-message" id="report-message" role="alert" hidden></p>
+        <button class="button-main" type="submit" data-i18n="report_button">Send report</button>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
