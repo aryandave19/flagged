@@ -18,3 +18,12 @@ document.getElementById("example-link").addEventListener("click", function () {
 
 document.addEventListener("language-changed", () => showSample(false));
 showSample(false);
+
+// Play the check once, when the report first scrolls into view.
+const observer = new IntersectionObserver(function (entries) {
+  if (entries[0].isIntersecting) {
+    observer.disconnect();
+    showSample(true);
+  }
+}, { threshold: 0.35 });
+observer.observe(samplePanel);

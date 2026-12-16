@@ -53,8 +53,10 @@
   </header>
 
   <main class="container" id="main">
-    <h1 data-i18n="check_title">Check a message</h1>
-    <p class="lead" data-i18n="check_lead">Paste a message or link to see its scam warning signs.</p>
+    <div class="page-head">
+      <h1 data-i18n="check_title">Check a message</h1>
+      <p class="lead" data-i18n="check_lead">Paste a message or link to see its scam warning signs.</p>
+    </div>
     <form id="check-form" novalidate>
       <label for="message" data-i18n="message_label">Message or link</label>
       <textarea id="message" rows="7" maxlength="5000" aria-describedby="message-hint message-error"></textarea>

@@ -37,32 +37,53 @@
 /* ---------- 1. Colours and base ---------- */
 
 /* Every colour is a variable, so dark mode only has to change this list. */
+/* Bottle green and brass, like an engraved banknote. Red is only for risk. */
 :root {
-  --page: #f2f4f7;
+  --page: #f1f4f2;
   --panel: #ffffff;
-  --text: #152033;
-  --muted: #4d5a6e;
-  --line: #ccd3dd;
-  --empty: #e3e7ed;
-  --accent: #1b365d;
+  --text: #10211c;
+  --muted: #4a5c55;
+  --line: #cad4cf;
+  --empty: #e1e8e4;
+  --accent: #0f4438;
   --on-accent: #ffffff;
-  --red: #9c1f24; /* only for risk and errors */
-  --red-tint: #f8e6e6;
+  --brass: #a67c37;
+  --red: #a11d25;
+  --red-tint: #f9e6e5;
   --amber: #7d4e00;
+  --main-space: 2.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1); /* quick start, soft stop */
 }
 
 [data-theme="dark"] {
-  --page: #111822;
-  --panel: #1a2431;
-  --text: #e9edf3;
-  --muted: #a9b5c5;
-  --line: #37455a;
-  --empty: #2b384a;
-  --accent: #a9c4ea;
-  --on-accent: #101a28;
-  --red: #f19a97;
-  --red-tint: #46262b;
+  --page: #0c1714;
+  --panel: #14231e;
+  --text: #e8efeb;
+  --muted: #a6b8b0;
+  --line: #2f443c;
+  --empty: #263a33;
+  --accent: #d9b978;
+  --on-accent: #14211c;
+  --brass: #c9a45c;
+  --red: #f5a09b;
+  --red-tint: #4a2528;
   --amber: #e9b860;
+}
+
+/* The header, page titles and footer are dark green in both themes.
+   Changing the variables here changes everything inside them. */
+.site-header,
+.intro,
+.page-head,
+.site-footer {
+  --panel: #0a2c25;
+  --text: #f3f6f4;
+  --muted: #b9cbc3;
+  --line: #4a6d62;
+  --accent: #dcbd7e;
+  --on-accent: #14211c;
+  background: #0a2c25;
+  color: var(--text);
 }
 
 * {
@@ -82,6 +103,7 @@ body {
   font-family: "Plex", system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
   line-height: 1.6;
   overflow-wrap: break-word;
+  overflow-x: clip; /* the green title bands are as wide as the window */
 }
 
 h1,
@@ -129,7 +151,8 @@ img {
 }
 
 main {
-  padding: 2.5rem 0;
+  padding-top: var(--main-space);
+  padding-bottom: var(--main-space);
 }
 
 section {
@@ -163,6 +186,12 @@ button,
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.2s var(--ease), background-color 0.2s, border-color 0.2s;
+}
+
+button:active:not(:disabled),
+.button:active {
+  transform: scale(0.97);
 }
 
 button:hover,
@@ -239,21 +268,36 @@ button[aria-pressed="true"] {
 }
 
 .menu a {
+  position: relative;
   display: block;
   padding: 0.5rem 0;
   color: var(--text);
   text-decoration: none;
 }
 
-.menu a:hover {
-  text-decoration: underline;
+/* A brass line that grows under the link. */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.menu a:hover::after,
+.menu a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* The page you are on now. */
 .menu a[aria-current="page"] {
   color: var(--accent);
   font-weight: 600;
-  box-shadow: inset 0 -2px var(--accent);
 }
 
 .display-settings {
@@ -269,8 +313,99 @@ button[aria-pressed="true"] {
 
 /* ---------- 5. Home page ---------- */
 
+/* Wide green bands behind the page titles. */
+.intro,
+.page-head {
+  position: relative;
+  overflow: hidden;
+  margin: calc(var(--main-space) * -1) calc(50% - 50vw) 2.5rem;
+  padding: 2.5rem max(1rem, calc(50vw - 34rem));
+  border-bottom: 3px solid var(--brass);
+}
+
+.intro {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.page-head h1,
+.page-head p {
+  margin-bottom: 0.25rem;
+}
+
 .intro h1 {
-  max-width: 24ch;
+  max-width: 26ch;
+  font-size: 3rem;
+  line-height: 1.12;
+}
+
+/* The engraved banknote pattern. It turns into place once, then stays still. */
+.intro .lead {
+  max-width: 52ch;
+}
+
+.intro::before,
+.page-head::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: max(-10rem, calc(50vw - 42rem));
+  width: 36rem;
+  height: 36rem;
+  margin-top: -18rem;
+  background: url("../images/rosette.svg") center / contain no-repeat;
+  opacity: 0.42;
+  animation: engrave 1.8s var(--ease);
+}
+
+.page-head::before {
+  opacity: 0.25;
+}
+
+.intro > *,
+.page-head > * {
+  position: relative; /* keeps the text above the pattern */
+}
+
+@keyframes engrave {
+  from {
+    opacity: 0;
+    transform: rotate(-50deg) scale(0.85);
+  }
+}
+
+/* The Home title, text and buttons arrive one after another. */
+.intro > * {
+  animation: arrive 0.7s var(--ease) backwards;
+}
+
+.intro > :nth-child(2) { animation-delay: 0.1s; }
+.intro > :nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* Moving between pages fades instead of flashing, in browsers that can. */
+@view-transition {
+  navigation: auto;
+}
+
+/* No movement for people who have asked their device for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
 }
 
 .actions,
@@ -397,7 +532,7 @@ textarea {
 #report-form {
   padding: 1.5rem;
   border: 1px solid var(--line);
-  border-top: 0.3rem solid var(--accent);
+  border-top: 0.3rem solid var(--brass);
   background: var(--panel);
 }
 
@@ -410,8 +545,9 @@ textarea {
 /* ---------- 7. Assessment report ---------- */
 
 .report {
+  box-shadow: 0 1.5rem 3rem -1.75rem rgb(10 44 37 / 0.45);
   border: 1px solid var(--line);
-  border-top: 0.3rem solid var(--accent);
+  border-top: 0.3rem solid var(--brass);
   background: var(--panel);
 }
 
@@ -430,6 +566,11 @@ textarea {
 
 .report-summary p {
   margin: 0;
+}
+
+/* Room for two lines of advice before the result is ready. */
+.report-summary h2 + p {
+  min-height: 3.2em;
 }
 
 .report-high h2 {
@@ -473,7 +614,7 @@ textarea {
   background: var(--red);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s ease-out, opacity 0.15s;
+  transition: transform 0.5s var(--ease), opacity 0.2s;
 }
 
 .score-bar .found::before {
@@ -504,6 +645,8 @@ textarea {
 
 mark {
   padding: 0.15em 0.1em;
+  border-bottom: 2px solid transparent;
+  transition: background-color 0.35s, border-color 0.35s, color 0.2s;
   background: none;
   color: inherit;
   -webkit-box-decoration-break: clone;
@@ -511,7 +654,7 @@ mark {
 }
 
 mark.found {
-  border-bottom: 2px solid var(--red);
+  border-bottom-color: var(--red);
   background: var(--red-tint);
   cursor: pointer;
 }
@@ -535,12 +678,23 @@ mark.found {
   gap: 0 1rem;
   padding: 0.7rem 0.5rem;
   border-top: 1px solid var(--line);
+  transition: background-color 0.2s;
 }
 
 .findings p {
   grid-column: 1 / -1;
   margin: 0;
   color: var(--muted);
+}
+
+/* Explanations keep their space while hidden, so the page does not jump. */
+.findings li.waiting p {
+  opacity: 0;
+  transform: translateY(-0.25rem);
+}
+
+.findings p {
+  transition: opacity 0.35s, transform 0.35s var(--ease);
 }
 
 .finding-status {
@@ -572,12 +726,6 @@ mark.found {
 
 .selecting .score-bar .found:not(.selected)::before {
   opacity: 0.35;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .score-bar span::before {
-    transition: none;
-  }
 }
 
 /* ---------- 8. Dashboard and reports ---------- */
@@ -673,8 +821,8 @@ td {
 /* ---------- 9. Footer ---------- */
 
 .site-footer {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  border-top: 3px solid var(--brass);
   color: var(--muted);
 }
 
@@ -703,17 +851,26 @@ td {
     margin-bottom: 0.75rem;
   }
 
-  .menu a[aria-current="page"] {
-    box-shadow: none;
-    text-decoration: underline;
+  .menu li {
+    width: fit-content;
   }
 }
 
 @media (max-width: 45em) {
   h1 { font-size: 1.875rem; }
 
-  main {
-    padding: 1.5rem 0;
+  :root {
+    --main-space: 1.5rem;
+  }
+
+  .intro h1 {
+    font-size: 2.125rem;
+  }
+
+  /* Fainter here, because the text sits on top of the pattern. */
+  .intro::before,
+  .page-head::before {
+    opacity: 0.18;
   }
 
   .report-summary,

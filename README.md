@@ -5,6 +5,8 @@ A website that helps people in India spot a scam before they lose money.
 Paste a message or link and Flagged gives it a score from 0 to 100, with a
 reason for every point. It never calls anything "safe": no tool can promise that.
 
+**Live website:** <https://aryandave19.github.io/flagged/>
+
 ## Built with
 
 Plain HTML, CSS and JavaScript, with Supabase for login and the database.

@@ -18,6 +18,7 @@ Each step is built, tested and committed before the next one starts.
 | 12 | Redesign: shared look and Home page | Done |
 | 13 | Redesign: Check page | Done |
 | 14 | Redesign: other pages | Done |
+| 15 | Banknote theme and animations, live website | Done |
 
 ## Step 1: Layout
 
@@ -201,3 +202,16 @@ The new design looks like an official assessment report: navy and grey, red only
 **Tested in Chromium:** all 32 scoring and marking tests pass. Signup, saving, searching, filtering and logout work. Text contrast, labels, headings and page width pass on the main pages in both languages and themes, at three widths. Login was audited in this round only in English and light mode, at desktop width.
 
 See [demo.md](demo.md) for the demo guide.
+
+## Step 15: Banknote theme, animations and live website
+
+**Live website:** <https://aryandave19.github.io/flagged/>. It updates when `main` is pushed.
+
+**Theme:** bottle green and brass, with the engraved line pattern that banknotes use against forgery (`images/rosette.svg`). This replaces the navy theme. Red is still used for risk and errors.
+
+**Animations**
+- The pattern turns into place once, and the Home title arrives in three short steps.
+- The sample report plays once when it scrolls into view. Numbers count up and the bar fills smoothly.
+- Explanations keep their space while hidden, so the page does not jump.
+- Pages fade into each other in browsers that support it. Others simply load the next page.
+- All of it is off for people whose device asks for less motion.

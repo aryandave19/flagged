@@ -17,6 +17,19 @@ function describeAge(days) {
   return t("age_years").replace("{years}", Math.floor(days / 365));
 }
 
+// Counts a number up smoothly, so 35 becomes 65 in small steps.
+function countUp(element, from, to) {
+  const start = performance.now();
+  const run = currentRun;
+  function step(now) {
+    if (run !== currentRun) return;
+    const progress = Math.min(Math.max((now - start) / STEP_TIME, 0), 1);
+    element.textContent = Math.round(from + (to - from) * progress);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 // The status and explanation for one rule.
 function getFinding(check, rule) {
   const reason = check.reasons.find((item) => item.rule === rule);
@@ -115,6 +128,9 @@ async function showReport(panel, check, animate) {
 
     const item = document.createElement("li");
     item.append(makeElement("span", t("sign_" + rule)), makeElement("span", "", "finding-status"));
+    const text = getFinding(check, rule).text;
+    if (text) item.append(makeElement("p", text));
+    if (animate) item.classList.add("waiting");
     findings.append(item);
     partsOfRule[rule] = [section, item];
   }
@@ -144,12 +160,16 @@ async function showReport(panel, check, animate) {
     }
     const finding = getFinding(check, rule);
     status.textContent = finding.status;
-    if (finding.text) item.append(makeElement("p", finding.text));
+    item.classList.remove("waiting");
     if (finding.found) {
       for (const part of partsOfRule[rule]) part.classList.add("found");
       makeSelectable(item, [rule]);
+      if (animate) {
+        countUp(number, total, total + POINTS[rule]);
+      } else {
+        number.textContent = total + POINTS[rule];
+      }
       total += POINTS[rule];
-      number.textContent = total;
     }
   }
   panel.classList.add("report-" + check.result);
