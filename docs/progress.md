@@ -16,8 +16,8 @@ Each step is built, tested and committed before the next one starts.
 | 10 | About and Contact | Done |
 | 11 | Final checks | Done |
 | 12 | Redesign: shared look and Home page | Done |
-| 13 | Redesign: Check page | Not started |
-| 14 | Redesign: other pages | Not started |
+| 13 | Redesign: Check page | Done |
+| 14 | Redesign: other pages | Done |
 
 ## Step 1: Layout
 
@@ -185,3 +185,19 @@ The new design looks like an official assessment report: navy and grey, red only
 - Only `transform` and `opacity` are animated.
 
 **Tested in Chromium:** 32 of 32 scoring and marking tests pass. Home is about 102 KB before compression, including 38 KB of fonts. Text contrast, headings and page width pass in both languages and both themes.
+
+## Step 13: Redesign, Check page
+
+- The Check page shows the same report as Home, for any pasted message.
+- The five rules appear one by one in about 1.3 seconds, after the website age lookup.
+- Changing language redraws the report without repeating the animation.
+
+## Step 14: Redesign, other pages
+
+- **Reported Scams:** search by website name, filter by scam type, and a count of matching reports.
+- **Dashboard:** a summary of results. Long lists show 10 items at a time.
+- **Forms:** the same sheet style as the report.
+
+**Tested in Chromium:** all 32 scoring and marking tests pass. Signup, saving, searching, filtering and logout work. Text contrast, labels, headings and page width pass on the main pages in both languages and themes, at three widths. Login was audited in this round only in English and light mode, at desktop width.
+
+See [demo.md](demo.md) for the demo guide.

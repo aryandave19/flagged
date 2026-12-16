@@ -17,7 +17,7 @@ There is no framework and no build step.
 - English and Hindi
 - Dark mode and adjustable text size
 - Login, saved checks and a personal dashboard
-- Scam reports that appear publicly only after review
+- Scam reports that appear publicly only after review, with search and filters
 
 ## Run it on your computer
 
@@ -30,6 +30,7 @@ Then open <http://localhost:8000>.
 ## Documents
 
 - [docs/plan.md](docs/plan.md): pages, scoring rules, database tables and build steps
+- [docs/demo.md](docs/demo.md): demo steps and likely questions
 - [docs/progress.md](docs/progress.md): what each step added and how to test it
 
 ## Folders
