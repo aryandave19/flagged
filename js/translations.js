@@ -23,8 +23,11 @@ const translations = {
     // Home
     home_title: "Got a suspicious message? Check it before you act.",
     home_lead: "Paste a message or link. Flagged looks for common scam signs, gives a score from 0 to 100, and tells you the reason for every point.",
-    home_image_alt: "A phone showing a text message marked with a red flag",
-    signs_title: "What Flagged looks for",
+    home_image_alt: "A phone showing a text message with two suspicious lines marked in red",
+    example_button: "Try an example",
+    sample_note: "Sample report for a made-up message",
+    sample_message: "Dear customer, your SBI account will be blocked today. Enter your OTP at https://sbi-kyc.example/login to continue.",
+    replay_button: "Show the check step by step",
     sign_brand: "A web address that copies a bank or brand",
     sign_brand_text: "It may add a word or change a letter in a name you trust.",
     sign_otp: "A request for your OTP, PIN or password",
@@ -43,6 +46,16 @@ const translations = {
     lost_text: "Act quickly. Call the national cybercrime helpline and tell your bank.",
     lost_call: "Call 1930",
     lost_report: "Report it at cybercrime.gov.in",
+
+    // Assessment report
+    out_of: "out of 100",
+    report_message: "Message",
+    report_findings: "Findings",
+    finding_found: "Found, +{points}",
+    finding_missing: "Not found",
+    finding_unknown: "Unknown",
+    explain_hint: "Choose a marked part to see why it is a warning sign.",
+    explain_none: "Nothing in this message matched our warning signs.",
 
     // Check page
     message_label: "Message or link",
@@ -189,8 +202,11 @@ const translations = {
     // Home
     home_title: "मैसेज पर शक है? कुछ भी करने से पहले जाँच लें।",
     home_lead: "मैसेज या लिंक पेस्ट करें। Flagged उसमें स्कैम के आम संकेत ढूँढता है, 0 से 100 तक स्कोर देता है और हर अंक का कारण बताता है।",
-    home_image_alt: "फ़ोन पर एक मैसेज, जिस पर लाल झंडा लगा है",
-    signs_title: "Flagged क्या देखता है",
+    home_image_alt: "फ़ोन पर एक मैसेज, जिसकी दो संदिग्ध लाइनों पर लाल निशान है",
+    example_button: "उदाहरण आज़माएँ",
+    sample_note: "एक बनावटी मैसेज की नमूना रिपोर्ट",
+    sample_message: "प्रिय ग्राहक, आपका SBI खाता आज बंद हो जाएगा। जारी रखने के लिए https://sbi-kyc.example/login पर अपना ओटीपी दर्ज करें।",
+    replay_button: "जाँच को एक-एक कदम में देखें",
     sign_brand: "बैंक या ब्रांड की नकल करने वाला वेब पता",
     sign_brand_text: "इसमें किसी भरोसेमंद नाम में एक शब्द जोड़ा या एक अक्षर बदला जा सकता है।",
     sign_otp: "OTP, PIN या पासवर्ड की माँग",
@@ -209,6 +225,16 @@ const translations = {
     lost_text: "तुरंत कदम उठाएँ। राष्ट्रीय साइबर क्राइम हेल्पलाइन पर कॉल करें और अपने बैंक को बताएँ।",
     lost_call: "1930 पर कॉल करें",
     lost_report: "cybercrime.gov.in पर शिकायत करें",
+
+    // Assessment report
+    out_of: "100 में से",
+    report_message: "मैसेज",
+    report_findings: "जाँच के नतीजे",
+    finding_found: "मिला, +{points}",
+    finding_missing: "नहीं मिला",
+    finding_unknown: "पता नहीं",
+    explain_hint: "निशान लगे हिस्से को चुनें और जानें कि वह खतरे का संकेत क्यों है।",
+    explain_none: "इस मैसेज में हमारा कोई खतरे का संकेत नहीं मिला।",
 
     // Check page
     message_label: "मैसेज या लिंक",

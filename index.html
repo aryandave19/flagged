@@ -11,6 +11,13 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/scam-data.js" defer></script>
+  <script src="js/links.js" defer></script>
+  <script src="js/score.js" defer></script>
+  <script src="js/evidence.js" defer></script>
+  <script src="js/report.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
@@ -44,47 +51,32 @@
 
   <main class="container" id="main">
     <section class="intro">
-      <div>
-        <h1 data-i18n="home_title">Got a suspicious message? Check it before you act.</h1>
-        <p class="lead" data-i18n="home_lead">Paste a message or link. Flagged looks for common scam signs, gives a score from 0 to 100, and tells you the reason for every point.</p>
+      <h1 data-i18n="home_title">Got a suspicious message? Check it before you act.</h1>
+      <p class="lead" data-i18n="home_lead">Paste a message or link. Flagged looks for common scam signs, gives a score from 0 to 100, and tells you the reason for every point.</p>
+      <div class="actions">
         <a class="button button-main" href="check.html" data-i18n="check_title">Check a message</a>
+        <a class="button" id="example-link" href="check.html" data-i18n="example_button">Try an example</a>
       </div>
-      <img src="images/phone-warning.svg" alt="A phone showing a text message marked with a red flag" data-i18n-alt="home_image_alt" width="320" height="320">
     </section>
 
     <section>
-      <h2 data-i18n="signs_title">What Flagged looks for</h2>
-      <ul class="sign-list">
-        <li>
-          <h3 data-i18n="sign_brand">A web address that copies a bank or brand</h3>
-          <p data-i18n="sign_brand_text">It may add a word or change a letter in a name you trust.</p>
-        </li>
-        <li>
-          <h3 data-i18n="sign_otp">A request for your OTP, PIN or password</h3>
-          <p data-i18n="sign_otp_text">A real bank never asks you to share these.</p>
-        </li>
-        <li>
-          <h3 data-i18n="sign_new">A website that is less than 30 days old</h3>
-          <p data-i18n="sign_new_text">Many scam sites are used for a few days and then dropped.</p>
-        </li>
-        <li>
-          <h3 data-i18n="sign_urgent">Urgent or threatening words</h3>
-          <p data-i18n="sign_urgent_text">“Your account will be blocked today” is meant to stop you from thinking.</p>
-        </li>
-        <li>
-          <h3 data-i18n="sign_short">A shortened link</h3>
-          <p data-i18n="sign_short_text">Short links hide the website they lead to.</p>
-        </li>
-      </ul>
+      <div class="report-caption">
+        <p data-i18n="sample_note">Sample report for a made-up message</p>
+        <button id="replay-button" type="button" data-i18n="replay_button">Show the check step by step</button>
+      </div>
+      <div id="sample-report"></div>
     </section>
 
-    <section>
-      <h2 data-i18n="how_title">How to use it</h2>
-      <ol class="steps">
-        <li data-i18n="how_copy">Copy the message or link. Do not open the link.</li>
-        <li><a href="check.html" data-i18n="how_paste">Paste it on the Check page.</a></li>
-        <li data-i18n="how_read">Read the score and the reasons before you reply, click or pay.</li>
-      </ol>
+    <section class="how">
+      <div>
+        <h2 data-i18n="how_title">How to use it</h2>
+        <ol class="steps">
+          <li data-i18n="how_copy">Copy the message or link. Do not open the link.</li>
+          <li><a href="check.html" data-i18n="how_paste">Paste it on the Check page.</a></li>
+          <li data-i18n="how_read">Read the score and the reasons before you reply, click or pay.</li>
+        </ol>
+      </div>
+      <img src="images/phone-warning.svg" alt="A phone showing a text message with two suspicious lines marked in red" data-i18n-alt="home_image_alt" width="180" height="240" loading="lazy">
     </section>
 
     <section class="emergency">

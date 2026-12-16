@@ -166,6 +166,6 @@ Run `python3 -m http.server 8000` in the project folder and open `http://localho
 | Multiple pages | 7 pages. **Step 1 creates all of them as simple shells so every link works** (added after this check) |
 | Responsive | Step 1, checked at phone, tablet and desktop widths |
 | Real-world problem | Check page |
-| Performance | No framework or web fonts; Supabase library only where needed |
+| Performance | No framework; small fonts stored in the project (added in the redesign); Supabase library only where needed |
 | External API | Step 5: live RDAP lookup of the domain the user pastes |
 | GitHub | One meaningful commit per step, **pushed to GitHub** (added after this check) |

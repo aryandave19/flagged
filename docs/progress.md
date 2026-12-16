@@ -15,6 +15,9 @@ Each step is built, tested and committed before the next one starts.
 | 9 | Scam reports | Done |
 | 10 | About and Contact | Done |
 | 11 | Final checks | Done |
+| 12 | Redesign: shared look and Home page | Done |
+| 13 | Redesign: Check page | Not started |
+| 14 | Redesign: other pages | Not started |
 
 ## Step 1: Layout
 
@@ -163,3 +166,22 @@ Tested in Chromium. All seven pages were checked in English and Hindi, light and
 **Page size before compression:** Home and About 42 KB, other pages 261 to 277 KB. Most of that is the Supabase library, which loads only on pages that need it.
 
 **Not tested:** real phones, Safari, and a screen reader.
+
+## Step 12: Redesign, shared look and Home page
+
+The new design looks like an official assessment report: navy and grey, red only for risk, thin lines, no decoration.
+
+**Added**
+- `js/report.js`: draws the report. Home uses it now, and the Check page will use it next.
+- `js/evidence.js`: finds the exact words and links behind each warning sign
+- `js/home.js`: the sample report on the Home page
+- `fonts/`: IBM Plex Sans Devanagari, with its licence. It covers English and Hindi.
+
+**How it works**
+- The score bar has one section for each rule, as wide as the points of that rule. Only the signs that were found are filled.
+- The sample goes through the real scoring rules. They were not changed.
+- Choosing a marked word or a finding highlights the matching word, finding and bar section. It works with a mouse, touch and keyboard.
+- "Show the check step by step" takes about 1.3 seconds. It is instant if the device asks for less motion.
+- Only `transform` and `opacity` are animated.
+
+**Tested in Chromium:** 32 of 32 scoring and marking tests pass. Home is about 102 KB before compression, including 38 KB of fonts. Text contrast, headings and page width pass in both languages and both themes.

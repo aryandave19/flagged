@@ -47,4 +47,20 @@ const allPoints = Object.values(POINTS).reduce((total, points) => total + points
 showTest("All points add up to 100", allPoints === 100);
 showTest("The real site in sbi.co.in@evil.xyz is evil.xyz", findLinks("https://sbi.co.in@evil.xyz")[0].domain === "evil.xyz");
 
-document.getElementById("summary").textContent = passed + " of " + (TESTS.length + 2) + " tests passed";
+// Marked parts of a message, written as "rule:text".
+const MARK_TESTS = [
+  ["Account blocked. Enter your OTP at https://sbi-kyc.xyz/pin now", "urgent:blocked|otp:Enter your OTP|brand:https://sbi-kyc.xyz/pin"],
+  ["अपना ओटीपी तुरंत बताएँ", "otp:ओटीपी |urgent,otp:तुरंत|otp: बताएँ"],
+  ["Never share your OTP. See bit.ly/a", "short:bit.ly/a"],
+  ["<b>Hello</b>", ""]
+];
+
+for (const [message, expected] of MARK_TESTS) {
+  const pieces = splitByEvidence(message, {});
+  const found = pieces.filter((piece) => piece.rules.length > 0)
+    .map((piece) => piece.rules.join() + ":" + piece.text).join("|");
+  const isComplete = pieces.map((piece) => piece.text).join("") === message;
+  showTest("Marks in: " + message + " → [" + found + "]", found === expected && isComplete);
+}
+
+document.getElementById("summary").textContent = passed + " of " + (TESTS.length + MARK_TESTS.length + 2) + " tests passed";

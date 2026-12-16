@@ -40,9 +40,11 @@ Then open <http://localhost:8000>.
 | `css/style.css` | All the styles |
 | `js/score.js` | The five scoring rules |
 | `js/scam-data.js` | Word lists, brands and official websites |
+| `js/report.js`, `js/evidence.js` | The assessment report and its marked words |
 | `js/links.js`, `js/rdap.js` | Finding links, looking up website age |
 | `js/translations.js` | All the text in both languages |
 | `js/vendor/` | The Supabase library, version 2.120.1 |
+| `fonts/` | IBM Plex Sans Devanagari (Open Font License) |
 | `supabase/schema.sql` | Database tables and security rules |
 
 ## Use your own Supabase project
