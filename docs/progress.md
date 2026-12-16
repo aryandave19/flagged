@@ -14,7 +14,7 @@ Each step is built, tested and committed before the next one starts.
 | 8 | Saved checks | Done |
 | 9 | Scam reports | Done |
 | 10 | About and Contact | Done |
-| 11 | Final checks | Not started |
+| 11 | Final checks | Done |
 
 ## Step 1: Layout
 
@@ -146,3 +146,20 @@ Each step is built, tested and committed before the next one starts.
 - `contact.html` and `js/contact.js`: a form that saves messages in Supabase
 
 **How to read messages:** in Supabase, open Table Editor, then `contact_messages`. They cannot be read through the website.
+
+## Step 11: Final checks
+
+Tested in Chromium. All seven pages were checked in English and Hindi, light and dark, at 360, 768 and 1280 pixels wide, and at the largest text size on phone and tablet widths.
+
+| Check | Result |
+|---|---|
+| Text contrast at least 4.5 to 1 | Pass |
+| One H1 per page, no skipped heading levels | Pass |
+| Every field has a label, every image has an alt attribute | Pass |
+| No sideways scrolling | Pass |
+| Scoring tests | 28 of 28 pass |
+| `innerHTML` or secret keys in our code | None |
+
+**Page size before compression:** Home and About 42 KB, other pages 261 to 277 KB. Most of that is the Supabase library, which loads only on pages that need it.
+
+**Not tested:** real phones, Safari, and a screen reader.
