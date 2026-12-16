@@ -8,7 +8,7 @@ Each step is built, tested and committed before the next one starts.
 | 2 | English and Hindi | Done |
 | 3 | Scoring rules | Done |
 | 4 | Check page | Not started |
-| 5 | Domain age (RDAP) | Not started |
+| 5 | Domain age (RDAP) | Done |
 | 6 | Database and security rules | Not started |
 | 7 | Login and signup | Not started |
 | 8 | Saved checks | Not started |
@@ -71,3 +71,13 @@ Each step is built, tested and committed before the next one starts.
 **How to test:** open <http://localhost:8000/tests.html>. It should say "28 of 28 tests passed".
 
 **Limits:** wording that is not in the lists is missed. Official domains not in the list can be flagged by mistake; add them to `js/scam-data.js`.
+
+## Step 5: Domain age
+
+**Added:** `js/rdap.js`, a live lookup in the public domain records (RDAP).
+
+**How it works**
+- `.com`, `.net` and `.in` go straight to their registries. Other endings go through rdap.org.
+- Only the domain name is sent. The link itself is never opened.
+- If the lookup fails or takes over 5 seconds, the age is "unknown", adds 0 points, and the score still appears.
+- At most 3 domains are looked up for one message. Shortened links are skipped.
