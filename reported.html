@@ -56,6 +56,26 @@
       <h2 data-i18n="list_title">Reported websites</h2>
       <p class="hint" data-i18n="list_note">These are reports from users. We review each one before it appears here.</p>
       <p id="list-message" role="status" data-i18n="loading">Loading…</p>
+      <div class="filters" id="filters" hidden>
+        <div>
+          <label for="search" data-i18n="search_label">Search by website name</label>
+          <input id="search" type="search" autocomplete="off">
+        </div>
+        <div>
+          <label for="type-filter" data-i18n="filter_label">Scam type</label>
+          <select id="type-filter">
+            <option value="" data-i18n="all_types">All types</option>
+            <option value="bank" data-i18n="type_bank">Fake bank or KYC</option>
+            <option value="job" data-i18n="type_job">Fake job</option>
+            <option value="shopping" data-i18n="type_shopping">Fake shop or delivery</option>
+            <option value="prize" data-i18n="type_prize">Fake prize or lottery</option>
+            <option value="loan" data-i18n="type_loan">Fake loan</option>
+            <option value="investment" data-i18n="type_investment">Fake investment</option>
+            <option value="other" data-i18n="type_other">Other</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="reports-count" role="status"></p>
       <table id="public-table" hidden>
         <thead>
           <tr>

@@ -70,8 +70,6 @@ const translations = {
     advice_high: "Do not click, reply or pay. If it claims to be from a bank or company, call the number on your card or its official website.",
     advice_careful: "Do not act yet. Contact the sender using a number or website you already trust.",
     advice_none: "This does not prove the message is genuine. A new kind of scam may not match our rules, so check with the sender before you pay or share anything.",
-    reasons_title: "Why it got this score",
-    age_title: "Age of the website",
     age_unknown: "age unknown",
     age_days: "registered {days} days ago",
     age_years: "registered more than {years} years ago",
@@ -167,6 +165,15 @@ const translations = {
     contact_button: "Send message",
     contact_sent: "Thank you. We have received your message.",
 
+    // Search and summary
+    search_label: "Search by website name",
+    filter_label: "Scam type",
+    all_types: "All types",
+    reports_count: "Showing {shown} of {total} reports",
+    no_match: "No report matches your search. The website could still be a scam.",
+    summary_title: "Summary of your checks",
+    show_more: "Show 10 more",
+
     // Page titles
     check_title: "Check a message",
     check_lead: "Paste a message or link to see its scam warning signs.",
@@ -249,8 +256,6 @@ const translations = {
     advice_high: "क्लिक न करें, जवाब न दें और पैसे न भेजें। अगर मैसेज किसी बैंक या कंपनी के नाम से है, तो अपने कार्ड या उनकी आधिकारिक वेबसाइट पर दिए नंबर पर कॉल करें।",
     advice_careful: "अभी कुछ न करें। भेजने वाले से ऐसे नंबर या वेबसाइट से संपर्क करें जिस पर आपको पहले से भरोसा है।",
     advice_none: "इससे यह साबित नहीं होता कि मैसेज असली है। नए तरह का स्कैम हमारे नियमों से छूट सकता है, इसलिए पैसे या जानकारी देने से पहले भेजने वाले से पुष्टि करें।",
-    reasons_title: "यह स्कोर क्यों मिला",
-    age_title: "वेबसाइट कितनी पुरानी है",
     age_unknown: "उम्र पता नहीं",
     age_days: "{days} दिन पहले रजिस्टर हुई",
     age_years: "{years} साल से ज़्यादा पहले रजिस्टर हुई",
@@ -345,6 +350,15 @@ const translations = {
     error_text: "मैसेज लिखें।",
     contact_button: "मैसेज भेजें",
     contact_sent: "धन्यवाद। आपका मैसेज हमें मिल गया है।",
+
+    // Search and summary
+    search_label: "वेबसाइट के नाम से खोजें",
+    filter_label: "स्कैम का प्रकार",
+    all_types: "सभी प्रकार",
+    reports_count: "{total} में से {shown} रिपोर्ट दिख रही हैं",
+    no_match: "आपकी खोज से कोई रिपोर्ट नहीं मिली। फिर भी वेबसाइट स्कैम हो सकती है।",
+    summary_title: "आपकी जाँचों का सारांश",
+    show_more: "10 और दिखाएँ",
 
     // Page titles
     check_title: "मैसेज की जाँच करें",

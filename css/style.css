@@ -367,54 +367,13 @@ textarea {
   font-weight: 600;
 }
 
-.result {
-  max-width: 42rem;
+#result {
   margin-top: 2rem;
-  padding: 1.5rem;
-  border: 2px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--panel);
 }
 
 /* The page moves focus here by itself, so no outline is needed. */
-.result:focus {
+#result:focus {
   outline: none;
-}
-
-.result-high {
-  border-color: var(--red);
-}
-
-.result-high h2 {
-  color: var(--red);
-}
-
-.result-careful {
-  border-color: var(--amber);
-}
-
-.result-careful h2 {
-  color: var(--amber);
-}
-
-.score {
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.reason-list {
-  padding: 0;
-  list-style: none;
-}
-
-.reason-list li {
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.reason-list p {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
 }
 
 .save-check {
@@ -432,10 +391,20 @@ textarea {
   gap: 2.5rem;
 }
 
+/* Forms sit on a white sheet, like the report. */
+.two-columns form,
+#contact-form,
+#report-form {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-top: 0.3rem solid var(--accent);
+  background: var(--panel);
+}
+
 .form-message {
   padding: 0.75rem;
   border-left: 4px solid var(--accent);
-  background: var(--panel);
+  background: var(--page);
 }
 
 /* ---------- 7. Assessment report ---------- */
@@ -616,6 +585,50 @@ mark.found {
 .welcome {
   font-size: 1.25rem;
   font-weight: 600;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.5rem 1.5rem;
+  max-width: 42rem;
+}
+
+.summary-bar {
+  display: flex;
+  gap: 3px;
+  height: 1.5rem;
+}
+
+.summary-bar span {
+  flex: 1 1 0;
+}
+
+.summary-bar .summary-high { background: var(--red); }
+.summary-bar .summary-careful { background: var(--amber); }
+.summary-bar .summary-none { background: var(--muted); }
+
+.summary-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin: 1rem 0 0;
+}
+
+/* The small line has the same colour as its part of the bar. */
+.summary-list div {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--muted);
+}
+
+.summary-list .summary-high { border-color: var(--red); }
+.summary-list .summary-careful { border-color: var(--amber); }
+
+.summary-list dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .block {

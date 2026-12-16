@@ -3,16 +3,31 @@
 const reportForm = document.getElementById("report-form");
 const reportMessage = document.getElementById("report-message");
 const listMessage = document.getElementById("list-message");
+const searchField = document.getElementById("search");
+const typeFilter = document.getElementById("type-filter");
 
 let publicReports = [];
 
 function showReports() {
-  fillTable(document.getElementById("public-reports"), publicReports.map((report) => [
+  const search = searchField.value.trim().toLowerCase();
+  const type = typeFilter.value; // empty means every type
+  const matches = publicReports.filter((report) =>
+    report.domain.includes(search) && (type === "" || report.scam_type === type)
+  );
+
+  fillTable(document.getElementById("public-reports"), matches.map((report) => [
     report.domain,
     t("type_" + report.scam_type),
     formatDate(report.reported_on)
   ]));
-  document.getElementById("public-table").hidden = publicReports.length === 0;
+  document.getElementById("public-table").hidden = matches.length === 0;
+  document.getElementById("filters").hidden = publicReports.length === 0;
+
+  const count = document.getElementById("reports-count");
+  count.hidden = publicReports.length === 0;
+  count.textContent = matches.length === 0
+    ? t("no_match")
+    : t("reports_count").replace("{shown}", matches.length).replace("{total}", publicReports.length);
 }
 
 async function loadReports() {
@@ -74,5 +89,7 @@ getUser().then(function (user) {
   document.getElementById("report-login").hidden = Boolean(user);
 });
 
+searchField.addEventListener("input", showReports);
+typeFilter.addEventListener("input", showReports);
 document.addEventListener("language-changed", showReports);
 loadReports();

@@ -8,6 +8,8 @@ const errorMessage = document.getElementById("dashboard-error");
 let fullName = "";
 let checks = [];
 let reports = [];
+let checksShown = 10; // long lists start short and grow with "Show 10 more"
+let reportsShown = 10;
 
 function makeCheckItem(check) {
   const item = makeElement("li", "", "saved-check");
@@ -30,18 +32,41 @@ function makeCheckItem(check) {
   return item;
 }
 
+// Counts each result and draws the counts as a bar and a list.
+function showSummary() {
+  const bar = document.getElementById("summary-bar");
+  const list = document.getElementById("summary-list");
+  bar.replaceChildren();
+  list.replaceChildren();
+  for (const result of ["high", "careful", "none"]) {
+    const count = checks.filter((check) => check.result === result).length;
+    const section = makeElement("span", "", "summary-" + result);
+    section.style.flexGrow = count; // more checks make a wider section
+    section.hidden = count === 0;
+    bar.append(section);
+
+    const group = makeElement("div", "", "summary-" + result);
+    group.append(makeElement("dt", t("result_" + result)), makeElement("dd", count));
+    list.append(group);
+  }
+  document.getElementById("summary").hidden = checks.length === 0;
+}
+
 function showDashboard() {
+  showSummary();
   welcome.textContent = t("welcome").replace("{name}", () => fullName);
 
-  checkList.replaceChildren(...checks.map(makeCheckItem));
+  checkList.replaceChildren(...checks.slice(0, checksShown).map(makeCheckItem));
+  document.getElementById("more-checks").hidden = checks.length <= checksShown;
   document.getElementById("no-checks").hidden = checks.length > 0;
 
-  fillTable(document.getElementById("my-reports"), reports.map((report) => [
+  fillTable(document.getElementById("my-reports"), reports.slice(0, reportsShown).map((report) => [
     report.domain,
     t("type_" + report.scam_type),
     t("status_" + report.status),
     formatDate(report.created_at)
   ]));
+  document.getElementById("more-reports").hidden = reports.length <= reportsShown;
   document.getElementById("my-reports-table").hidden = reports.length === 0;
   document.getElementById("no-reports").hidden = reports.length > 0;
 }
@@ -56,6 +81,16 @@ async function deleteCheck(id) {
   checks = checks.filter((check) => check.id !== id);
   showDashboard();
 }
+
+document.getElementById("more-checks").addEventListener("click", function () {
+  checksShown += 10;
+  showDashboard();
+});
+
+document.getElementById("more-reports").addEventListener("click", function () {
+  reportsShown += 10;
+  showDashboard();
+});
 
 document.getElementById("logout-button").addEventListener("click", async function () {
   await db.auth.signOut({ scope: "local" });
