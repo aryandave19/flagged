@@ -9,7 +9,7 @@ Each step is built, tested and committed before the next one starts.
 | 3 | Scoring rules | Done |
 | 4 | Check page | Done |
 | 5 | Domain age (RDAP) | Done |
-| 6 | Database and security rules | Not started |
+| 6 | Database and security rules | Done |
 | 7 | Login and signup | Not started |
 | 8 | Saved checks | Not started |
 | 9 | Scam reports | Not started |
@@ -93,3 +93,16 @@ Each step is built, tested and committed before the next one starts.
 2. Paste `https://irctc.co.in`. It should show the age of the website.
 3. Press the button with an empty box. It should ask for a message.
 4. Switch language with a result on screen. The result should change too.
+
+## Step 6: Database and security rules
+
+**Added:** `supabase/schema.sql`, the four tables, their security rules and two functions. It is already applied to the live project.
+
+**How it works**
+- Row Level Security is on for every table, so a user only ever gets their own rows.
+- Users have no permission to send a report `status`, so every report starts as pending.
+- `get_public_reports()` is the only public way to see reports. It returns the domain, scam type and date of approved reports.
+
+**Tested with two accounts:** B could not read or delete the checks of A. A visitor could not read any table. Nobody could approve a report, use another user id or save a score over 100.
+
+**Security advisor:** it warns that the public can run `get_public_reports()`. That is intentional.
