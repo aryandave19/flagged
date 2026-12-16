@@ -13,10 +13,6 @@ const LOGIN_ERRORS = {
   over_request_rate_limit: "error_too_many"
 };
 
-function isEmail(text) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
-}
-
 // At least 8 characters, with a letter and a number.
 function isGoodPassword(text) {
   return text.length >= 8 && /\p{L}/u.test(text) && /\d/.test(text);

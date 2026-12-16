@@ -127,7 +127,34 @@ const translations = {
     status_approved: "Published",
     status_rejected: "Not published",
 
-    // Other pages
+    // About
+    about_why_title: "Why we made this",
+    about_why: "Scam messages copy banks, delivery companies and employers, and they rush people into paying. Flagged helps you stop and look at the warning signs first.",
+    about_score_title: "How the score works",
+    about_score: "Each warning sign adds points once. The total is never more than 100.",
+    col_sign: "Warning sign",
+    col_points: "Points",
+    about_results_title: "What the results mean",
+    about_high: "High risk: 35 points or more",
+    about_careful: "Be careful: 1 to 34 points",
+    about_none: "No warning signs found: 0 points. The message could still be a scam.",
+    about_limits_title: "What Flagged cannot do",
+    about_limit_new: "It can miss new scams and wording that our rules do not know.",
+    about_limit_wrong: "It can sometimes flag a genuine message or website.",
+    about_limit_age: "It cannot always find the age of a website.",
+    about_privacy_title: "Your privacy",
+    about_privacy_check: "The check runs in your browser. Only the domain name of a link is sent out, to look up its age.",
+    about_privacy_save: "Your message is stored only if you log in and press Save. You can delete it from your dashboard.",
+    about_privacy_report: "Public reports show only the website, the scam type and the date.",
+
+    // Contact
+    contact_warning: "Do not send OTPs, passwords or bank details. For a scam that has already happened, call 1930.",
+    contact_text_label: "Your message",
+    error_text: "Write a message.",
+    contact_button: "Send message",
+    contact_sent: "Thank you. We have received your message.",
+
+    // Page titles
     check_title: "Check a message",
     check_lead: "Paste a message or link to see its scam warning signs.",
     reported_title: "Reported scams",
@@ -139,8 +166,7 @@ const translations = {
     contact_title: "Contact us",
     contact_lead: "Send us a question or suggestion.",
     login_title: "Login or sign up",
-    login_lead: "Log in to save checks and report scams.",
-    not_ready: "This page is not ready yet."
+    login_lead: "Log in to save checks and report scams."
   },
 
   hi: {
@@ -267,7 +293,34 @@ const translations = {
     status_approved: "प्रकाशित",
     status_rejected: "प्रकाशित नहीं हुई",
 
-    // Other pages
+    // About
+    about_why_title: "हमने इसे क्यों बनाया",
+    about_why: "स्कैम वाले मैसेज बैंक, डिलीवरी कंपनी या नौकरी देने वालों की नकल करते हैं और जल्दी पैसे भेजने का दबाव बनाते हैं। Flagged आपको रुककर पहले खतरे के संकेत देखने में मदद करता है।",
+    about_score_title: "स्कोर कैसे बनता है",
+    about_score: "हर संकेत के अंक एक ही बार जुड़ते हैं। कुल अंक कभी 100 से ज़्यादा नहीं होते।",
+    col_sign: "खतरे का संकेत",
+    col_points: "अंक",
+    about_results_title: "नतीजों का मतलब",
+    about_high: "ज़्यादा खतरा: 35 या उससे ज़्यादा अंक",
+    about_careful: "सावधान रहें: 1 से 34 अंक",
+    about_none: "खतरे का कोई संकेत नहीं मिला: 0 अंक। फिर भी मैसेज स्कैम हो सकता है।",
+    about_limits_title: "Flagged क्या नहीं कर सकता",
+    about_limit_new: "नए स्कैम और ऐसे शब्द छूट सकते हैं जो हमारे नियमों में नहीं हैं।",
+    about_limit_wrong: "कभी-कभी यह असली मैसेज या वेबसाइट को भी खतरे वाला बता सकता है।",
+    about_limit_age: "हर वेबसाइट की उम्र पता नहीं चल पाती।",
+    about_privacy_title: "आपकी निजता",
+    about_privacy_check: "जाँच आपके ब्राउज़र में होती है। लिंक का सिर्फ़ डोमेन नाम बाहर भेजा जाता है, ताकि उसकी उम्र पता चल सके।",
+    about_privacy_save: "आपका मैसेज तभी रखा जाता है जब आप लॉगिन करके सेव दबाते हैं। आप उसे अपने डैशबोर्ड से हटा सकते हैं।",
+    about_privacy_report: "सार्वजनिक रिपोर्ट में सिर्फ़ वेबसाइट, स्कैम का प्रकार और तारीख दिखती है।",
+
+    // Contact
+    contact_warning: "OTP, पासवर्ड या बैंक की जानकारी न भेजें। अगर स्कैम हो चुका है, तो 1930 पर कॉल करें।",
+    contact_text_label: "आपका मैसेज",
+    error_text: "मैसेज लिखें।",
+    contact_button: "मैसेज भेजें",
+    contact_sent: "धन्यवाद। आपका मैसेज हमें मिल गया है।",
+
+    // Page titles
     check_title: "मैसेज की जाँच करें",
     check_lead: "मैसेज या लिंक पेस्ट करें और उसमें स्कैम के संकेत देखें।",
     reported_title: "रिपोर्ट किए गए स्कैम",
@@ -279,7 +332,6 @@ const translations = {
     contact_title: "हमसे संपर्क करें",
     contact_lead: "अपना सवाल या सुझाव भेजें।",
     login_title: "लॉगिन या साइन अप करें",
-    login_lead: "जाँच सेव करने और स्कैम की रिपोर्ट करने के लिए लॉगिन करें।",
-    not_ready: "यह पेज अभी तैयार नहीं है।"
+    login_lead: "जाँच सेव करने और स्कैम की रिपोर्ट करने के लिए लॉगिन करें।"
   }
 };

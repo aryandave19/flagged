@@ -13,7 +13,7 @@ Each step is built, tested and committed before the next one starts.
 | 7 | Login and signup | Done |
 | 8 | Saved checks | Done |
 | 9 | Scam reports | Done |
-| 10 | About and Contact | Not started |
+| 10 | About and Contact | Done |
 | 11 | Final checks | Not started |
 
 ## Step 1: Layout
@@ -138,3 +138,11 @@ Each step is built, tested and committed before the next one starts.
 - The Dashboard shows the status of each report.
 
 **How to approve a report:** in Supabase, open Table Editor, then `reports`, and change `status` from `pending` to `approved` or `rejected`.
+
+## Step 10: About and Contact
+
+**Added**
+- `about.html`: how the score works, its limits and privacy
+- `contact.html` and `js/contact.js`: a form that saves messages in Supabase
+
+**How to read messages:** in Supabase, open Table Editor, then `contact_messages`. They cannot be read through the website.

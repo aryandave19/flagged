@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gyuyybrbqtprtmtetagl.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Contact us | Flagged</title>
   <meta name="description" content="Send us a question or suggestion.">
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
@@ -11,6 +11,10 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
@@ -45,7 +49,20 @@
   <main class="container" id="main">
     <h1 data-i18n="contact_title">Contact us</h1>
     <p class="lead" data-i18n="contact_lead">Send us a question or suggestion.</p>
-    <p data-i18n="not_ready">This page is not ready yet.</p>
+    <p data-i18n="contact_warning">Do not send OTPs, passwords or bank details. For a scam that has already happened, call 1930.</p>
+    <form id="contact-form" novalidate>
+      <label for="contact-name" data-i18n="name_label">Your name</label>
+      <input id="contact-name" type="text" autocomplete="name" maxlength="80" aria-describedby="contact-name-error">
+      <p class="error" id="contact-name-error" hidden data-i18n="error_name">Enter your name.</p>
+      <label for="contact-email" data-i18n="email_label">Email</label>
+      <input id="contact-email" type="email" autocomplete="email" maxlength="254" aria-describedby="contact-email-error">
+      <p class="error" id="contact-email-error" hidden data-i18n="error_email">Enter a valid email address.</p>
+      <label for="contact-text" data-i18n="contact_text_label">Your message</label>
+      <textarea id="contact-text" rows="6" maxlength="2000" aria-describedby="contact-text-error"></textarea>
+      <p class="error" id="contact-text-error" hidden data-i18n="error_text">Write a message.</p>
+      <p class="form-message" id="contact-message" role="alert" hidden></p>
+      <button class="button-main" type="submit" data-i18n="contact_button">Send message</button>
+    </form>
   </main>
 
   <footer class="site-footer">

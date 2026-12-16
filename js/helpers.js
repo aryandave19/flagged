@@ -22,6 +22,10 @@ function checkField(field, isValid) {
   return isValid;
 }
 
+function isEmail(text) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+}
+
 function formatDate(date) {
   const locale = language === "hi" ? "hi-IN" : "en-IN";
   return new Date(date).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });

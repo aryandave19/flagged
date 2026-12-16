@@ -45,7 +45,81 @@
   <main class="container" id="main">
     <h1 data-i18n="about_title">About Flagged</h1>
     <p class="lead" data-i18n="about_lead">How the score works and what it cannot tell you.</p>
-    <p data-i18n="not_ready">This page is not ready yet.</p>
+    <section>
+      <h2 data-i18n="about_why_title">Why we made this</h2>
+      <p data-i18n="about_why">Scam messages copy banks, delivery companies and employers, and they rush people into paying. Flagged helps you stop and look at the warning signs first.</p>
+    </section>
+
+    <section>
+      <h2 data-i18n="about_score_title">How the score works</h2>
+      <p data-i18n="about_score">Each warning sign adds points once. The total is never more than 100.</p>
+      <table class="points-table">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="col_sign">Warning sign</th>
+            <th scope="col" data-i18n="col_points">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="sign_brand">A web address that copies a bank or brand</td>
+            <td>35</td>
+          </tr>
+          <tr>
+            <td data-i18n="sign_otp">A request for your OTP, PIN or password</td>
+            <td>30</td>
+          </tr>
+          <tr>
+            <td data-i18n="sign_new">A website that is less than 30 days old</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td data-i18n="sign_urgent">Urgent or threatening words</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td data-i18n="sign_short">A shortened link</td>
+            <td>10</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 data-i18n="about_results_title">What the results mean</h2>
+      <ul>
+        <li data-i18n="about_high">High risk: 35 points or more</li>
+        <li data-i18n="about_careful">Be careful: 1 to 34 points</li>
+        <li data-i18n="about_none">No warning signs found: 0 points. The message could still be a scam.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="about_limits_title">What Flagged cannot do</h2>
+      <ul>
+        <li data-i18n="about_limit_new">It can miss new scams and wording that our rules do not know.</li>
+        <li data-i18n="about_limit_wrong">It can sometimes flag a genuine message or website.</li>
+        <li data-i18n="about_limit_age">It cannot always find the age of a website.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="about_privacy_title">Your privacy</h2>
+      <ul>
+        <li data-i18n="about_privacy_check">The check runs in your browser. Only the domain name of a link is sent out, to look up its age.</li>
+        <li data-i18n="about_privacy_save">Your message is stored only if you log in and press Save. You can delete it from your dashboard.</li>
+        <li data-i18n="about_privacy_report">Public reports show only the website, the scam type and the date.</li>
+      </ul>
+    </section>
+
+    <section class="emergency">
+      <h2 data-i18n="lost_title">Already lost money?</h2>
+      <p data-i18n="lost_text">Act quickly. Call the national cybercrime helpline and tell your bank.</p>
+      <ul>
+        <li><a href="tel:1930" data-i18n="lost_call">Call 1930</a></li>
+        <li><a href="https://cybercrime.gov.in" rel="noopener" data-i18n="lost_report">Report it at cybercrime.gov.in</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer class="site-footer">
