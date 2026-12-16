@@ -2,7 +2,7 @@
 
 ## Before you start
 
-1. Run `python3 -m http.server 8000` in the project folder and open <http://localhost:8000>.
+1. Open <https://aryandave19.github.io/flagged/>. As a backup, run `python3 -m http.server 8000` in the project folder and open <http://localhost:8000>.
 2. Check the internet. Login, saved checks, reports and website age need it. The score does not.
 3. Open the Supabase project a little early, to make sure it is running.
 4. Log in once to test your password, then log out.
@@ -64,6 +64,9 @@ Say clearly: "The existing reports are sample data. The `.example` sites are not
 | Old design appears | Press Ctrl+Shift+R |
 
 ## Questions you may be asked
+
+**Why this design?**
+The fine line pattern is the kind printed on banknotes to make forgery harder. Our site is about spotting fakes. Red is kept for risk and errors.
 
 **How is the score calculated?**
 Five fixed rules: brand imitation 35, OTP request 30, new website 15, urgent words 10, short link 10. They add up to 100. The code is in `js/score.js`.

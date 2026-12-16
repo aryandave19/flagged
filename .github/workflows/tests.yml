@@ -1,0 +1,25 @@
+# Opens tests.html in Chrome after every push and checks that all tests pass.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scoring-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the browser tests
+        run: |
+          python3 -m http.server 8000 &
+          sleep 2
+          google-chrome --headless --no-sandbox --virtual-time-budget=5000 \
+            --dump-dom http://localhost:8000/tests.html > page.html
+          grep -o '[0-9]* of [0-9]* tests passed' page.html
+          # Fail if any test failed, or if the tests did not run.
+          ! grep 'FAIL:' page.html
+          grep -qE '([0-9]+) of \1 tests passed' page.html

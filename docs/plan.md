@@ -1,5 +1,7 @@
 # Flagged: build plan
 
+> This is the original plan, written before the code. The design and some files changed later. See the [architecture guide](architecture.md) for how the site works now.
+
 ## Context
 
 Flagged helps Indian users spot a scam before they lose money. A user pastes a message or link and gets a score from 0 to 100, with a reason for every point.

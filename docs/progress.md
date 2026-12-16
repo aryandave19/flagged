@@ -19,6 +19,7 @@ Each step is built, tested and committed before the next one starts.
 | 13 | Redesign: Check page | Done |
 | 14 | Redesign: other pages | Done |
 | 15 | Banknote theme and animations, live website | Done |
+| 16 | Documentation and automatic tests | Done |
 
 ## Step 1: Layout
 
@@ -215,3 +216,10 @@ See [demo.md](demo.md) for the demo guide.
 - Explanations keep their space while hidden, so the page does not jump.
 - Pages fade into each other in browsers that support it. Others simply load the next page.
 - All of it is off for people whose device asks for less motion.
+
+## Step 16: Documentation and automatic tests
+
+- New README with screenshots, an animation and diagrams
+- Guides for [scoring](scoring.md), [architecture](architecture.md), [security](security.md) and [testing](testing.md)
+- GitHub runs the 32 browser tests after every push
+- The Dashboard passed the layout and contrast checks in the new theme
