@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gyuyybrbqtprtmtetagl.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Login or sign up | Flagged</title>
   <meta name="description" content="Log in to save checks and report scams.">
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
@@ -11,6 +11,10 @@
   <script src="js/settings.js"></script>
   <script src="js/translations.js" defer></script>
   <script src="js/language.js" defer></script>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/login.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
@@ -45,7 +49,35 @@
   <main class="container" id="main">
     <h1 data-i18n="login_title">Login or sign up</h1>
     <p class="lead" data-i18n="login_lead">Log in to save checks and report scams.</p>
-    <p data-i18n="not_ready">This page is not ready yet.</p>
+    <div class="two-columns">
+      <form id="login-form" novalidate>
+        <h2 data-i18n="login_heading">Login</h2>
+        <label for="login-email" data-i18n="email_label">Email</label>
+        <input id="login-email" type="email" autocomplete="email" aria-describedby="login-email-error">
+        <p class="error" id="login-email-error" hidden data-i18n="error_email">Enter a valid email address.</p>
+        <label for="login-password" data-i18n="password_label">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" aria-describedby="login-password-error">
+        <p class="error" id="login-password-error" hidden data-i18n="error_password">Enter your password.</p>
+        <p class="form-message" role="alert" hidden></p>
+        <button class="button-main" type="submit" data-i18n="login_button">Log in</button>
+      </form>
+
+      <form id="signup-form" novalidate>
+        <h2 data-i18n="signup_heading">Sign up</h2>
+        <label for="signup-name" data-i18n="name_label">Your name</label>
+        <input id="signup-name" type="text" autocomplete="name" maxlength="80" aria-describedby="signup-name-error">
+        <p class="error" id="signup-name-error" hidden data-i18n="error_name">Enter your name.</p>
+        <label for="signup-email" data-i18n="email_label">Email</label>
+        <input id="signup-email" type="email" autocomplete="email" aria-describedby="signup-email-error">
+        <p class="error" id="signup-email-error" hidden data-i18n="error_email">Enter a valid email address.</p>
+        <label for="signup-password" data-i18n="password_label">Password</label>
+        <input id="signup-password" type="password" autocomplete="new-password" aria-describedby="signup-password-hint signup-password-error">
+        <p class="hint" id="signup-password-hint" data-i18n="password_hint">At least 8 characters, with a letter and a number.</p>
+        <p class="error" id="signup-password-error" hidden data-i18n="error_password_rule">Use at least 8 characters, with a letter and a number.</p>
+        <p class="form-message" role="alert" hidden></p>
+        <button class="button-main" type="submit" data-i18n="signup_button">Create account</button>
+      </form>
+    </div>
   </main>
 
   <footer class="site-footer">

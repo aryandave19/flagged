@@ -375,7 +375,70 @@ textarea {
   color: var(--muted);
 }
 
-/* ---------- 7. Footer ---------- */
+.save-check {
+  max-width: 42rem;
+  margin-top: 1rem;
+}
+
+.save-check .hint {
+  margin-top: 0.5rem;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2.5rem;
+}
+
+.form-message {
+  padding: 0.75rem;
+  border-left: 4px solid var(--green);
+  background: var(--panel);
+}
+
+/* ---------- 7. Dashboard and reports ---------- */
+
+.welcome {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.block {
+  margin-top: 2.5rem;
+}
+
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-check {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Keeps the line breaks of the saved message. */
+.saved-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.625rem 0.75rem 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 8. Footer ---------- */
 
 .site-footer {
   padding: 1.5rem 0;
@@ -387,7 +450,7 @@ textarea {
   margin: 0;
 }
 
-/* ---------- 8. Tablets and phones ---------- */
+/* ---------- 9. Tablets and phones ---------- */
 
 @media (max-width: 60em) {
   .menu-button {

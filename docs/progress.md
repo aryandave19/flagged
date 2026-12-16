@@ -10,7 +10,7 @@ Each step is built, tested and committed before the next one starts.
 | 4 | Check page | Done |
 | 5 | Domain age (RDAP) | Done |
 | 6 | Database and security rules | Done |
-| 7 | Login and signup | Not started |
+| 7 | Login and signup | Done |
 | 8 | Saved checks | Not started |
 | 9 | Scam reports | Not started |
 | 10 | About and Contact | Not started |
@@ -106,3 +106,14 @@ Each step is built, tested and committed before the next one starts.
 **Tested with two accounts:** B could not read or delete the checks of A. A visitor could not read any table. Nobody could approve a report, use another user id or save a score over 100.
 
 **Security advisor:** it warns that the public can run `get_public_reports()`. That is intentional.
+
+## Step 7: Login and signup
+
+**Added:** `login.html`, `js/login.js`, `js/supabase-client.js`, `js/helpers.js`, and a fixed copy of supabase-js 2.120.1 in `js/vendor/`.
+
+**How it works**
+- The browser checks the name, email and password before anything is sent. Supabase stores only a scrambled (hashed) password.
+- Signup saves the name, and a database trigger copies it into `profiles`.
+- Only the publishable key is in the code.
+
+**Setting:** "Confirm email" is off in Supabase.
