@@ -6,7 +6,7 @@ Each step is built, tested and committed before the next one starts.
 |---|---|---|
 | 1 | Layout, navbar, dark mode, font size | Done |
 | 2 | English and Hindi | Done |
-| 3 | Scoring rules | Not started |
+| 3 | Scoring rules | Done |
 | 4 | Check page | Not started |
 | 5 | Domain age (RDAP) | Not started |
 | 6 | Database and security rules | Not started |
@@ -54,3 +54,20 @@ Each step is built, tested and committed before the next one starts.
 3. Click English to switch back.
 
 **Still to do:** a Hindi speaker should review the translations.
+
+## Step 3: Scoring rules
+
+**Added**
+- `js/scam-data.js`: word lists, brands with their official domains, link shorteners
+- `js/links.js`: finds links in a message and works out the registered domain
+- `js/score.js`: the five rules, the points and the result
+- `tests.html` and `js/tests.js`: 28 tests that run in the browser
+
+**How it works**
+- Each rule adds its points once. The points add up to exactly 100.
+- A sentence must contain both a secret word ("OTP") and an asking word ("share"). Advice such as "never share your OTP" is skipped.
+- Web addresses are compared with brand names after undoing number tricks (`amaz0n` becomes `amazon`).
+
+**How to test:** open <http://localhost:8000/tests.html>. It should say "28 of 28 tests passed".
+
+**Limits:** wording that is not in the lists is missed. Official domains not in the list can be flagged by mistake; add them to `js/scam-data.js`.
