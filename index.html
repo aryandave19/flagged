@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Flagged: check a message for scam signs</title>
+  <meta name="description" content="Paste a suspicious message or link and see its scam warning signs, with a reason for every point.">
+  <link rel="icon" href="images/flag.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/settings.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+      <a class="brand" href="index.html">
+        <img src="images/flag.svg" alt="" width="28" height="28">
+        Flagged
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="check.html">Check</a></li>
+          <li><a href="reported.html">Reported Scams</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+        <div class="display-settings">
+          <button id="font-smaller" type="button" aria-label="Smaller text">A−</button>
+          <button id="font-larger" type="button" aria-label="Larger text">A+</button>
+          <button id="theme-button" type="button" aria-pressed="false">Dark mode</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <section class="intro">
+      <div>
+        <h1>Got a suspicious message? Check it before you act.</h1>
+        <p class="lead">Paste a message or link. Flagged looks for common scam signs, gives a score from 0 to 100, and tells you the reason for every point.</p>
+        <a class="button button-main" href="check.html">Check a message</a>
+      </div>
+      <img src="images/phone-warning.svg" alt="A phone showing a text message marked with a red flag" width="320" height="320">
+    </section>
+
+    <section>
+      <h2>What Flagged looks for</h2>
+      <ul class="sign-list">
+        <li>
+          <h3>A web address that copies a bank or brand</h3>
+          <p>It may add a word or change a letter in a name you trust.</p>
+        </li>
+        <li>
+          <h3>A request for your OTP, PIN or password</h3>
+          <p>A real bank never asks you to share these.</p>
+        </li>
+        <li>
+          <h3>A website that is less than 30 days old</h3>
+          <p>Many scam sites are used for a few days and then dropped.</p>
+        </li>
+        <li>
+          <h3>Urgent or threatening words</h3>
+          <p>“Your account will be blocked today” is meant to stop you from thinking.</p>
+        </li>
+        <li>
+          <h3>A shortened link</h3>
+          <p>Short links hide the website they lead to.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li>Copy the message or link. Do not open the link.</li>
+        <li>Paste it on the <a href="check.html">Check page</a>.</li>
+        <li>Read the score and the reasons before you reply, click or pay.</li>
+      </ol>
+    </section>
+
+    <section class="emergency">
+      <h2>Already lost money?</h2>
+      <p>Call the national cybercrime helpline on <a href="tel:1930">1930</a> as soon as you can, and tell your bank. You can also report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Flagged points out warning signs. It cannot promise that a message is genuine.</p>
+    </div>
+  </footer>
+</body>
+</html>
