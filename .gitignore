@@ -1,0 +1,11 @@
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Secrets never belong in this repo
+.env
+.env.*
+
+# Editor and system files
+.vscode/
+.DS_Store
+__pycache__/
