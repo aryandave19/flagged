@@ -275,8 +275,13 @@ button[aria-pressed="true"] {
   background: var(--red-tint);
 }
 
-.emergency p:last-child {
-  margin-bottom: 0;
+.emergency ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.emergency li {
+  padding: 0.25rem 0;
 }
 
 /* ---------- 6. Footer ---------- */

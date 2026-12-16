@@ -9,45 +9,48 @@
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/settings.js"></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/language.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="navbar container" aria-label="Main">
+    <nav class="navbar container" aria-label="Main" data-i18n-label="nav_label">
       <a class="brand" href="index.html">
         <img src="images/flag.svg" alt="" width="28" height="28">
         Flagged
       </a>
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <button id="language-button" type="button" lang="hi">हिन्दी</button>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav_menu">Menu</button>
       <div class="menu" id="menu">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="check.html">Check</a></li>
-          <li><a href="reported.html" aria-current="page">Reported Scams</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="login.html">Login</a></li>
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="check.html" data-i18n="nav_check">Check</a></li>
+          <li><a href="reported.html" aria-current="page" data-i18n="nav_reported">Reported Scams</a></li>
+          <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+          <li><a href="about.html" data-i18n="nav_about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          <li><a href="login.html" data-i18n="nav_login">Login</a></li>
         </ul>
         <div class="display-settings">
-          <button id="font-smaller" type="button" aria-label="Smaller text">A−</button>
-          <button id="font-larger" type="button" aria-label="Larger text">A+</button>
-          <button id="theme-button" type="button" aria-pressed="false">Dark mode</button>
+          <button id="font-smaller" type="button" aria-label="Smaller text" data-i18n-label="font_smaller">A−</button>
+          <button id="font-larger" type="button" aria-label="Larger text" data-i18n-label="font_larger">A+</button>
+          <button id="theme-button" type="button" aria-pressed="false" data-i18n="dark_mode">Dark mode</button>
         </div>
       </div>
     </nav>
   </header>
 
   <main class="container" id="main">
-    <h1>Reported scams</h1>
-    <p class="lead">Scam websites reported by people who use Flagged.</p>
-    <p>This page is not ready yet.</p>
+    <h1 data-i18n="reported_title">Reported scams</h1>
+    <p class="lead" data-i18n="reported_lead">Scam websites reported by people who use Flagged.</p>
+    <p data-i18n="not_ready">This page is not ready yet.</p>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Flagged points out warning signs. It cannot promise that a message is genuine.</p>
+      <p data-i18n="footer_note">Flagged points out warning signs. It cannot promise that a message is genuine.</p>
     </div>
   </footer>
 </body>

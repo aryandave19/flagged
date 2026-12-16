@@ -5,7 +5,7 @@ Each step is built, tested and committed before the next one starts.
 | Step | What it adds | Status |
 |---|---|---|
 | 1 | Layout, navbar, dark mode, font size | Done |
-| 2 | English and Hindi | Not started |
+| 2 | English and Hindi | Done |
 | 3 | Scoring rules | Not started |
 | 4 | Check page | Not started |
 | 5 | Domain age (RDAP) | Not started |
@@ -35,3 +35,22 @@ Each step is built, tested and committed before the next one starts.
 2. Click every navbar link.
 3. Try A+, A− and Dark mode, then open another page. Your choices should stay.
 4. Make the window narrow. A Menu button should replace the links.
+
+## Step 2: English and Hindi
+
+**Added**
+- `js/translations.js`: every piece of text on the site, in both languages
+- `js/language.js`: the language button in the navbar
+
+**How it works**
+- An element names its text with `data-i18n="key"`. Switching language looks up each key and sets the element's `textContent`.
+- Image descriptions use `data-i18n-alt` and button labels use `data-i18n-label`.
+- Switching also changes `<html lang>`, so screen readers use the right voice, and the title in the browser tab.
+- The choice is kept in `localStorage`.
+
+**How to test**
+1. Click हिन्दी in the navbar. Headings, buttons and descriptions should change.
+2. Open another page. It should stay in Hindi.
+3. Click English to switch back.
+
+**Still to do:** a Hindi speaker should review the translations.

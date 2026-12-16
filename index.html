@@ -4,36 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>Flagged: check a message for scam signs</title>
+  <title>Got a suspicious message? Check it before you act. | Flagged</title>
   <meta name="description" content="Paste a suspicious message or link and see its scam warning signs, with a reason for every point.">
   <link rel="icon" href="images/flag.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/settings.js"></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/language.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="navbar container" aria-label="Main">
+    <nav class="navbar container" aria-label="Main" data-i18n-label="nav_label">
       <a class="brand" href="index.html">
         <img src="images/flag.svg" alt="" width="28" height="28">
         Flagged
       </a>
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <button id="language-button" type="button" lang="hi">हिन्दी</button>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav_menu">Menu</button>
       <div class="menu" id="menu">
         <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="check.html">Check</a></li>
-          <li><a href="reported.html">Reported Scams</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="login.html">Login</a></li>
+          <li><a href="index.html" aria-current="page" data-i18n="nav_home">Home</a></li>
+          <li><a href="check.html" data-i18n="nav_check">Check</a></li>
+          <li><a href="reported.html" data-i18n="nav_reported">Reported Scams</a></li>
+          <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+          <li><a href="about.html" data-i18n="nav_about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          <li><a href="login.html" data-i18n="nav_login">Login</a></li>
         </ul>
         <div class="display-settings">
-          <button id="font-smaller" type="button" aria-label="Smaller text">A−</button>
-          <button id="font-larger" type="button" aria-label="Larger text">A+</button>
-          <button id="theme-button" type="button" aria-pressed="false">Dark mode</button>
+          <button id="font-smaller" type="button" aria-label="Smaller text" data-i18n-label="font_smaller">A−</button>
+          <button id="font-larger" type="button" aria-label="Larger text" data-i18n-label="font_larger">A+</button>
+          <button id="theme-button" type="button" aria-pressed="false" data-i18n="dark_mode">Dark mode</button>
         </div>
       </div>
     </nav>
@@ -42,57 +45,61 @@
   <main class="container" id="main">
     <section class="intro">
       <div>
-        <h1>Got a suspicious message? Check it before you act.</h1>
-        <p class="lead">Paste a message or link. Flagged looks for common scam signs, gives a score from 0 to 100, and tells you the reason for every point.</p>
-        <a class="button button-main" href="check.html">Check a message</a>
+        <h1 data-i18n="home_title">Got a suspicious message? Check it before you act.</h1>
+        <p class="lead" data-i18n="home_lead">Paste a message or link. Flagged looks for common scam signs, gives a score from 0 to 100, and tells you the reason for every point.</p>
+        <a class="button button-main" href="check.html" data-i18n="check_title">Check a message</a>
       </div>
-      <img src="images/phone-warning.svg" alt="A phone showing a text message marked with a red flag" width="320" height="320">
+      <img src="images/phone-warning.svg" alt="A phone showing a text message marked with a red flag" data-i18n-alt="home_image_alt" width="320" height="320">
     </section>
 
     <section>
-      <h2>What Flagged looks for</h2>
+      <h2 data-i18n="signs_title">What Flagged looks for</h2>
       <ul class="sign-list">
         <li>
-          <h3>A web address that copies a bank or brand</h3>
-          <p>It may add a word or change a letter in a name you trust.</p>
+          <h3 data-i18n="sign_brand">A web address that copies a bank or brand</h3>
+          <p data-i18n="sign_brand_text">It may add a word or change a letter in a name you trust.</p>
         </li>
         <li>
-          <h3>A request for your OTP, PIN or password</h3>
-          <p>A real bank never asks you to share these.</p>
+          <h3 data-i18n="sign_otp">A request for your OTP, PIN or password</h3>
+          <p data-i18n="sign_otp_text">A real bank never asks you to share these.</p>
         </li>
         <li>
-          <h3>A website that is less than 30 days old</h3>
-          <p>Many scam sites are used for a few days and then dropped.</p>
+          <h3 data-i18n="sign_new">A website that is less than 30 days old</h3>
+          <p data-i18n="sign_new_text">Many scam sites are used for a few days and then dropped.</p>
         </li>
         <li>
-          <h3>Urgent or threatening words</h3>
-          <p>“Your account will be blocked today” is meant to stop you from thinking.</p>
+          <h3 data-i18n="sign_urgent">Urgent or threatening words</h3>
+          <p data-i18n="sign_urgent_text">“Your account will be blocked today” is meant to stop you from thinking.</p>
         </li>
         <li>
-          <h3>A shortened link</h3>
-          <p>Short links hide the website they lead to.</p>
+          <h3 data-i18n="sign_short">A shortened link</h3>
+          <p data-i18n="sign_short_text">Short links hide the website they lead to.</p>
         </li>
       </ul>
     </section>
 
     <section>
-      <h2>How to use it</h2>
+      <h2 data-i18n="how_title">How to use it</h2>
       <ol class="steps">
-        <li>Copy the message or link. Do not open the link.</li>
-        <li>Paste it on the <a href="check.html">Check page</a>.</li>
-        <li>Read the score and the reasons before you reply, click or pay.</li>
+        <li data-i18n="how_copy">Copy the message or link. Do not open the link.</li>
+        <li><a href="check.html" data-i18n="how_paste">Paste it on the Check page.</a></li>
+        <li data-i18n="how_read">Read the score and the reasons before you reply, click or pay.</li>
       </ol>
     </section>
 
     <section class="emergency">
-      <h2>Already lost money?</h2>
-      <p>Call the national cybercrime helpline on <a href="tel:1930">1930</a> as soon as you can, and tell your bank. You can also report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>.</p>
+      <h2 data-i18n="lost_title">Already lost money?</h2>
+      <p data-i18n="lost_text">Act quickly. Call the national cybercrime helpline and tell your bank.</p>
+      <ul>
+        <li><a href="tel:1930" data-i18n="lost_call">Call 1930</a></li>
+        <li><a href="https://cybercrime.gov.in" rel="noopener" data-i18n="lost_report">Report it at cybercrime.gov.in</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Flagged points out warning signs. It cannot promise that a message is genuine.</p>
+      <p data-i18n="footer_note">Flagged points out warning signs. It cannot promise that a message is genuine.</p>
     </div>
   </footer>
 </body>
